@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDiUS - Namamu Adalah Solusimu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #141923;
+            --bg-card: #1a1f2e;
+            --accent-gold: #fbbf24;
+            --accent-emerald: #10b981;
+            --accent-blue: #3b82f6;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-gold: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at top, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at bottom, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            position: relative;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--gradient-gold);
+            color: var(--bg-primary);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            padding: 18px 50px;
+            background: var(--gradient-gold);
+            color: var(--bg-primary);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-primary:hover::before {
+            left: 100%;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(251, 191, 36, 0.4);
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: 120px 0;
+            background: var(--bg-secondary);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .analogy-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 60px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .analogy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-gold);
+        }
+
+        .analogy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+            align-items: center;
+        }
+
+        .analogy-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .analogy-text strong {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* Evidence Grid */
+        .evidence-section {
+            padding: 120px 0;
+        }
+
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 60px;
+        }
+
+        .evidence-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .evidence-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(50%);
+            transition: all 0.3s ease;
+        }
+
+        .evidence-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .evidence-item:hover img {
+            filter: grayscale(0%);
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            padding: 120px 0;
+            background: var(--bg-secondary);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--accent-gold);
+            opacity: 0.2;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent-gold);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--accent-gold);
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 120px 0;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%);
+            border: 2px dashed var(--accent-gold);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 50px 40px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--accent-gold);
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.2);
+        }
+
+        .pricing-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-gold);
+            color: var(--bg-primary);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 2rem;
+            color: var(--bg-primary);
+        }
+
+        .pricing-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pricing-amount {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .pricing-sub-amount {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 40px;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-emerald);
+            font-weight: 700;
+        }
+
+        .book-image {
+            width: 120px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-gold);
+            color: var(--bg-primary);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-gold);
+            color: var(--bg-primary);
+            transform: translateY(-3px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .analogy-card {
+                padding: 40px 30px;
+            }
+
+            .analogy-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">MEDiUS</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#problem">Masalah</a></li>
+                    <li><a href="#evidence">Bukti</a></li>
+                    <li><a href="#testimonials">Testimoni</a></li>
+                    <li><a href="#pricing">Layanan</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content fade-in">
+            <div class="hero-badge">
+                <i class="fas fa-moon"></i> SPESIAL RAMADHAN 1445 H
+            </div>
+            <h1>NAMAMU ADALAH SOLUSIMU</h1>
+            <p class="tagline">Mengungkap Virus Energi Manusia & Aktivasi Sistem Anti Virus Diri</p>
+            <a href="#pricing" class="cta-primary">
+                <i class="fas fa-search"></i> Cek Solusimu Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section" id="problem">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Apa yang Menghambat Kesuksesan Anda?</h2>
+                <p class="section-subtitle">Temukan akar masalah yang mungkin tidak Anda sadari selama ini</p>
+            </div>
+
+            <div class="analogy-card fade-in stagger-1">
+                <div class="analogy-grid">
+                    <div class="analogy-text">
+                        <p><strong>Jika saat ini,</strong> Anda sering sakit-sakitan? Sudah bertahun-tahun menikah namun belum dikaruniai anak? Wajah tampan atau cantik tapi sulit menemukan jodoh? Atau merasa hidup kosong dan dipenuhi keapesan?</p>
+                        <p>Menurut pendekatan dan riset kami, sangat mungkin, sumber masalahnya adalah <strong>gangguan sistem</strong> pada diri Anda, yaitu energi negatif berbahaya yang terinstal sejak lahir <strong>(Virus Energi Genetik & Epigenetik)</strong> - yang sumbernya pada energi nama (keberatan nama).</p>
+                    </div>
+                    <div class="analogy-text">
+                        <p>Bayangkan sebuah PC yang kita miliki dengan Windows terbaru dan spek yang tinggi, namun tersusupi <strong>virus negatif yang berbahaya</strong>, maka sistem PC Anda akan rusak. Demikian pula manusia. Jika sistem energi Anda tersusupi virus berbahaya, maka perjalanan hidup akan terus diliputi oleh penderitaan.</p>
+                        <p>Disini solusinya sebagaimana PC butuh aktivasi sistem anti virus, demikian juga pada manusia perlu aktivasi Anti Virus (Asma Diri) yang selaras dengan nilai dan vibrasi nama seseorang.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evidence Section -->
+    <section class="evidence-section" id="evidence">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Bukti Nyata Hasil Analisis</h2>
+                <p class="section-subtitle">Lihat sendiri bagaimana sistem kami mendeteksi ancaman energi</p>
+            </div>
+
+            <div class="evidence-grid fade-in stagger-2">
+                <div class="evidence-item">
+                    <img src="n5.jpg" alt="Analisis 1">
+                </div>
+                <div class="evidence-item">
+                    <img src="n6.jpg" alt="Analisis 2">
+                </div>
+                <div class="evidence-item">
+                    <img src="n7.jpg" alt="Analisis 3">
+                </div>
+                <div class="evidence-item">
+                    <img src="n8.jpg" alt="Analisis 4">
+                </div>
+                <div class="evidence-item">
+                    <img src="n9.jpg" alt="Analisis 5">
+                </div>
+                <div class="evidence-item">
+                    <img src="n10.jpg" alt="Analisis 6">
+                </div>
+                <div class="evidence-item">
+                    <img src="n11.jpg" alt="Analisis 7">
+                </div>
+                <div class="evidence-item">
+                    <img src="n12.jpg" alt="Analisis 8">
+                </div>
+                <div class="evidence-item">
+                    <img src="n13.jpg" alt="Analisis 9">
+                </div>
+                <div class="evidence-item">
+                    <img src="n14.jpg" alt="Analisis 10">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Kisah Perubahan Hidup</h2>
+                <p class="section-subtitle">Mereka yang telah menemukan solusi melalui MEDiUS</p>
+            </div>
+
+            <div class="testimonials-grid fade-in stagger-3">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Bertahun-tahun menderita penyakit kulit yang tak sembuh secara medis. Setelah istiqomah aktivasi Asma Diri sesuai getaran nama saya, perlahan membaik dan kini bersih total. Luar biasa!"</p>
+                    <div class="testimonial-author">— Ahmad, Jakarta</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Tiga tahun menikah belum punya keturunan dan selalu stres. Setelah diselaraskan dengan Asma Diri, emosi jadi stabil dan Alhamdulillah, kini saya sedang hamil 4 bulan."</p>
+                    <div class="testimonial-author">— Siti Badriah, Bandung</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Hidup terasa kosong dan selalu sial dalam usaha. Ternyata ada virus energi di nama saya. Lewat panduan Asma Diri, arah hidup jadi jelas dan bisnis mulai stabil."</p>
+                    <div class="testimonial-author">— Darma, Surabaya</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Sering migrain parah saat bekerja. Setelah rutin zikir Asma Diri 30 menit sehari, frekuensi sakit berkurang drastis sampai akhirnya hilang. Benar-benar solusi energi!"</p>
+                    <div class="testimonial-author">— Riana, Yogyakarta</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Awalnya iseng cek Health Threat, skornya tinggi sekali. Benar saja, seminggu kemudian saya tumbang. MEDiUS sangat akurat memetakan titik rawan kita."</p>
+                    <div class="testimonial-author">— Budi, Medan</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Hasil analisis ancaman energinya sangat presisi dengan masalah hambatan jodoh yang saya alami selama ini. Sekarang saya tahu apa yang harus dibersihkan."</p>
+                    <div class="testimonial-author">— Maya, Bali</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Promo Spesial Ramadhan</h2>
+                <p class="section-subtitle">Pilih solusi yang tepat untuk perubahan hidup Anda</p>
+            </div>
+
+            <div class="promo-banner fade-in stagger-1">
+                <i class="fas fa-exclamation-triangle"></i> INFO PENTING: Harga promo ini hanya berlaku selama bulan Ramadhan dan pertengahan Syawal. Selepas periode tersebut, harga akan kembali normal.
+            </div>
+
+            <div class="pricing-grid fade-in stagger-2">
+                <div class="pricing-card">
+                    <div class="pricing-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h3 class="pricing-title">Cek Potensi Threat</h3>
+                    <div class="pricing-amount">16K</div>
+                    <ul class="pricing-features">
+                        <li>Identifikasi Virus Energi</li>
+                        <li>Level Ancaman 3 Zona</li>
+                        <li>Deteksi Titik Rawan Dini</li>
+                        <li>Hasil via WhatsApp</li>
+                    </ul>
+                    <a href="https://wa.me/6282120619478" class="cta-button">
+                        <i class="fas fa-search"></i> Cek Ancaman
+                    </a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="pricing-title">Aura & Bakat</h3>
+                    <div class="pricing-amount">50K</div>
+                    <ul class="pricing-features">
+                        <li>Analisis Aura Kepribadian</li>
+                        <li>Identifikasi Potensi Bakat</li>
+                        <li>Kekuatan & Kelemahan</li>
+                        <li>Saran Pengembangan</li>
+                    </ul>
+                    <a href="https://wa.me/6282120619478" class="cta-button">
+                        <i class="fas fa-eye"></i> Cek Bakat
+                    </a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3 class="pricing-title">Aktivasi Asma Diri</h3>
+                    <div class="pricing-amount">50K</div>
+                    <ul class="pricing-features">
+                        <li>Semua Fasilitas Cek Threat</li>
+                        <li>Menemukan Asma Diri (Anti Virus)</li>
+                        <li>Zona Asma & Peran Hidup</li>
+                        <li>Panduan Aktivasi Lengkap</li>
+                    </ul>
+                    <a href="https://wa.me/6282120619478" class="cta-button">
+                        <i class="fas fa-rocket"></i> Aktifkan Solusi
+                    </a>
+                </div>
+
+                <div class="pricing-card">
+                    <img src="BukuAbout.jpg" alt="About You In Quran" class="book-image">
+                    <h3 class="pricing-title">Buku: About You In Quran</h3>
+                    <div class="pricing-amount">200K</div>
+                    <div class="pricing-sub-amount">Tanpa App: 150K</div>
+                    <ul class="pricing-features">
+                        <li>Karya Agus Suryaman (200 Hal)</li>
+                        <li>Baca Kepribadian Berbasis Quran</li>
+                        <li>Bonus Aplikasi Baca Potensi Web</li>
+                        <li>Garansi mampu baca potensi manusia</li>
+                    </ul>
+                    <a href="https://wa.me/6282120619478" class="cta-button">
+                        <i class="fas fa-book"></i> Pesan Buku
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">MEDiUS</div>
+            <p class="footer-text">
+                Solusi energi untuk perubahan hidup yang lebih baik<br>
+                © 2024 MEDiUS. All rights reserved.
+            </p>
+            <div class="social-links">
+                <a href="https://wa.me/6282120619478">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="#">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="#">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+            <p class="footer-text">
+                <i class="fas fa-phone"></i> 0821-2061-9478 | 
+                <i class="fas fa-envelope"></i> info@medius.com
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 14, 26, 0.98)';
+                navbar.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
+            } else {
+                navbar.style.background = 'rgba(10, 14, 26, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add hover effect to pricing cards
+        document.querySelectorAll('.pricing-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('featured')) {
+                    this.style.transform = 'translateY(0) scale(1)';
+                } else {
+                    this.style.transform = 'translateY(0) scale(1.05)';
+                }
+            });
+        });
+
+        // Add click animation to CTA buttons
+        document.querySelectorAll('.cta-primary, .cta-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Create ripple effect
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    </script>
+</body>
+</html>
